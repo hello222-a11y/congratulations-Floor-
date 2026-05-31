@@ -1,0 +1,189 @@
+/* Configuración General y Fondo Rosa Pastel */
+body {
+    background-color: #fce4ec;
+    font-family: 'Arial Rounded MT Bold', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    color: #4a4a4a;
+}
+
+.birthday-container {
+    text-align: center;
+    position: relative;
+    width: 85%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Alinea todo el contenido al centro exacto */
+}
+
+/* Decoraciones laterales ocultas en pantallas muy chicas para que no estorben */
+.decor-gift { position: absolute; left: -20px; bottom: 20px; width: 50px; opacity: 0.8; }
+.decor-hat { position: absolute; right: -15px; top: -20px; width: 50px; transform: rotate(15deg); opacity: 0.8; }
+
+/* Globos flotando al fondo */
+.balloon-bg {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: floatBalloons 4s ease-in-out infinite alternate;
+    z-index: 1;
+}
+.left-balloons { left: 10%; top: 8%; }
+.right-balloons { right: 10%; top: 5%; }
+
+@keyframes floatBalloons {
+    from { transform: translateY(0) rotate(-5deg); }
+    to { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* --- CONTENEDOR DEL PASTEL CORREGIDO --- */
+.cake-wrapper {
+    position: relative;
+    width: 220px;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center; /* Obliga a que todas las capas compartan el mismo centro */
+    margin: 20px 0;
+}
+
+.plate {
+    width: 210px;
+    height: 10px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    opacity: 0;
+    animation: dropLayer 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.layer {
+    border-radius: 10px 10px 0 0;
+    box-shadow: inset 0 5px 0 rgba(255,255,255,0.3);
+}
+
+/* Capa de abajo (Base) */
+.layer-bottom {
+    width: 180px;
+    height: 35px;
+    background: #ff8fa3;
+    opacity: 0;
+    animation: dropLayer 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 0.4s;
+}
+
+/* Capa de en medio */
+.layer-middle {
+    width: 140px;
+    height: 35px;
+    background: #ff758f;
+    opacity: 0;
+    animation: dropLayer 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 0.8s;
+}
+
+/* Capa de arriba */
+.layer-top {
+    width: 100px;
+    height: 35px;
+    background: #ff4d6d;
+    opacity: 0;
+    animation: dropLayer 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 1.2s;
+}
+
+@keyframes dropLayer {
+    0% { transform: translateY(-400px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Velitas ajustadas sobre la capa de arriba */
+.candles {
+    display: flex;
+    gap: 8px;
+    position: absolute;
+    bottom: 105px; /* Fijado exactamente arriba de la última capa */
+    z-index: 5;
+    opacity: 0;
+    animation: fadeInElement 0.5s ease forwards 1.6s;
+}
+
+.candle {
+    width: 6px;
+    height: 22px;
+    background: linear-gradient(to bottom, #4cc9f0, #4361ee);
+    border-radius: 2px;
+    position: relative;
+}
+
+/* Flamas parpadeantes */
+.flame {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 14px;
+    background: #ffb703;
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 8px #ffb703;
+    animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+    from { transform: translateX(-50%) scale(1); }
+    to { transform: translateX(-50%) scale(1.1) skewX(3deg); }
+}
+
+/* --- TEXTOS ADAPTADOS A MÓVIL --- */
+.title {
+    color: #ff2a54;
+    font-size: 1.8rem; /* Un poco más pequeño para que no se rompa feo */
+    line-height: 1.2;
+    margin: 15px 0 8px 0;
+    word-wrap: break-word; /* Evita que el texto largo rompa el diseño */
+    opacity: 0;
+    animation: fadeInElement 0.8s ease forwards 2s;
+}
+
+.subtitle {
+    color: #7209b7;
+    font-size: 1.2rem;
+    margin: 0;
+    opacity: 0;
+    animation: fadeInElement 0.8s ease forwards 2.4s;
+}
+
+.signature {
+    color: #ff4d6d;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 15px;
+    opacity: 0;
+    animation: fadeInElement 0.8s ease forwards 2.8s;
+}
+
+@keyframes fadeInElement {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Confeti flotante */
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    opacity: 0.7;
+    animation: gravityFall 4s linear infinite;
+    z-index: 2;
+}
+
+@keyframes gravityFall {
+    0% { transform: translateY(-20px) rotate(0deg); top: 0; }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
